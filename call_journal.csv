@@ -1,0 +1,6 @@
+timestamp|text|priority|model|weapon|address
+2026-12-13 16:51:56|PLEASE HELP, MAN WITH A KNIFE AT 123 MAIN STREET, HE IS THREATENING PEOPLE|Emergency|SVM + SBERT (Базовая)|knife|123 main street
+2026-12-13 16:52:25|PLEASE HELP, MY NEIGHBOR IS BLEEDING ON THE FLOOR AND NOT BREATHING|Emergency|SVM + SBERT (Базовая)|Не обнаружено|Не указан
+2026-12-13 16:52:46|MAN WITH A GUN AT 742 EVERGREEN TERRACE, HE IS THREATENING PEOPLE|Emergency|SVM + SBERT (Базовая)|gun|Не указан
+2026-12-13 16:55:32|How can I get a copy of a police report?|Low / Non-Emergency|SVM + SBERT (Базовая)|Не обнаружено|Не указан
+2026-12-13 16:55:48|My neighbor is yelling and playing loud music again|Low / Non-Emergency|SVM + SBERT (Базовая)|Не обнаружено|Не указан
