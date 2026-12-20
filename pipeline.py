@@ -1,6 +1,7 @@
 import joblib
 from predobrabotka_tekcta import preprocess_text
 import numpy as np
+import re
 
 class TriagePipeline:
     def __init__(self):
@@ -17,7 +18,36 @@ class TriagePipeline:
             self.use_sbert = False
             print(f"SBERT недоступен. Используется резервная модель (LogReg+TF-IDF).")
 
+        try:
+            self.ru_vectorizer = joblib.load("results/ru_vectorizer.pkl")
+            self.ru_model = joblib.load("results/ru_model.pkl")
+            print("Русская модель загружена.")
+        except Exception:
+            self.ru_vectorizer = None
+            self.ru_model = None
+            print("Русская модель не найдена. Русский язык не поддерживается.")
+
+
+    def _detect_lang(self, text: str) -> str:
+        if re.search('[а-яА-ЯёЁ]', text):
+            return 'ru'
+        return 'en'
+     
     def predict(self, raw_text: str) -> dict:
+        lang = self._detect_lang(raw_text)
+        
+        if lang == 'ru' and self.ru_model is not None:
+            # Обработка на русском
+            clean = re.sub(r'[^а-яА-ЯёЁ\s]', ' ', raw_text).lower()
+            clean = ' '.join([w for w in clean.split() if len(w) > 2])
+            features = self.ru_vectorizer.transform([clean])
+            proba = self.ru_model.predict_proba(features)[0][1]
+            return {
+                "raw_text": raw_text,
+                "clean_text": clean,
+                "probability": float(proba),
+                "model_used": "LogReg + TF-IDF (RU)"
+            }
         clean_text = preprocess_text(raw_text)
         
         model_used = "Не определена"

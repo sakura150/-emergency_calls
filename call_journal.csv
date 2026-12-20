@@ -4,3 +4,4 @@ timestamp|text|priority|model|weapon|address
 2026-12-13 16:52:46|MAN WITH A GUN AT 742 EVERGREEN TERRACE, HE IS THREATENING PEOPLE|Emergency|SVM + SBERT (Базовая)|gun|Не указан
 2026-12-13 16:55:32|How can I get a copy of a police report?|Low / Non-Emergency|SVM + SBERT (Базовая)|Не обнаружено|Не указан
 2026-12-13 16:55:48|My neighbor is yelling and playing loud music again|Low / Non-Emergency|SVM + SBERT (Базовая)|Не обнаружено|Не указан
+2026-12-20 16:07:32|Помогите, человек не дышит, кровь!|Emergency|LogReg + TF-IDF (RU)|Не обнаружено|Не указан

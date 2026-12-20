@@ -5,6 +5,11 @@ TRIGGERS_HIGH = ['break in', 'break into', 'intruder', 'robbery', 'fight', 'scre
 TRIGGERS_LOW = ['music', 'noise', 'info', 'how to', 'sanitation', 'parking', 'report']
 WEAPONS = ['gun', 'knife', 'weapon', 'pistol', 'rifle']
 
+TRIGGERS_EMERGENCY_RU = ['помогите', 'убивает', 'бьёт', 'бьет', 'задыхаюсь', 'пожар', 'кровь', 'оружие', 'нож', 'пистолет', 'без сознания', 'умирает', 'напали', 'кричит']
+TRIGGERS_HIGH_RU = ['драка', 'ломится', 'вор', 'грабят', 'угрожает', 'выстрелы', 'сломал', 'драка', 'ломится', 'крики', 'кричит']
+TRIGGERS_LOW_RU = ['музыка', 'шум', 'соседи', 'как вызвать', 'уточнить', 'справка', 'адрес']
+
+
 def extract_entities(text: str) -> dict:
     text_lower = text.lower()
     
@@ -25,6 +30,11 @@ def get_recommendation(prediction: dict) -> dict:
     has_emergency_trigger = any(trigger in text_lower for trigger in TRIGGERS_EMERGENCY)
     has_high_trigger = any(trigger in text_lower for trigger in TRIGGERS_HIGH)
     has_low_trigger = any(trigger in text_lower for trigger in TRIGGERS_LOW)
+
+    text_lower = prediction["raw_text"].lower()
+    has_emergency_trigger = any(t in text_lower for t in TRIGGERS_EMERGENCY + TRIGGERS_EMERGENCY_RU)
+    has_high_trigger = any(t in text_lower for t in TRIGGERS_HIGH + TRIGGERS_HIGH_RU)
+    has_low_trigger = any(t in text_lower for t in TRIGGERS_LOW + TRIGGERS_LOW_RU)
     
     reason = "ML-модель"
     llm_explanation = None
@@ -53,7 +63,7 @@ def get_recommendation(prediction: dict) -> dict:
         hint = "Бытовой конфликт или жалоба. Уточните детали."
         show_questionnaire = True
 
-    if prob < 0.7:
+    if prob < 0.7 and priority != "Low / Non-Emergency":
         llm_explanation = f"**[LLM Qwen]:** Модель не уверена ({prob*100:.1f}%). Возможен скрытый контекст. Рекомендую уточнить детали у звонящего."
 
     questionnaire = [
